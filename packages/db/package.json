@@ -1,0 +1,32 @@
+{
+  "name": "@flowops/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "NODE_OPTIONS=--conditions=import drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:push": "NODE_OPTIONS=--conditions=import drizzle-kit push",
+    "db:studio": "NODE_OPTIONS=--conditions=import drizzle-kit studio",
+    "db:health-check": "tsx src/health-check.ts"
+  },
+  "dependencies": {
+    "@anvia/memory-drizzle": "^1.2.2",
+    "drizzle-orm": "^0.45.2",
+    "postgres": "^3.4.9"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "drizzle-kit": "^0.31.8",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "@flowops/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@flowops/db": "workspace:*",
+    "@hono/node-server": "^2.2.0",
+    "@hono/zod-validator": "^0.9.2",
+    "better-auth": "^1.7.32",
+    "hono": "^5.0.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}

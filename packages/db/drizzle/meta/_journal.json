@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798213715298,
+      "tag": "0000_big_pandemic",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798213970241,
+      "tag": "0001_graceful_stark_industries",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798214363295,
+      "tag": "0002_unknown_hiroim",
+      "breakpoints": true
+    }
+  ]
+}
