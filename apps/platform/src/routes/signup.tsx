@@ -23,6 +23,7 @@ function SignUp() {
     const { error } = await authClient.signUp.email({ name, email, password });
 
     setPending(false);
+
     if (error) {
       setError(error.message ?? "Unable to sign up");
       return;

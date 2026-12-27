@@ -4,7 +4,12 @@
   "categories": {
     "correctness": "error"
   },
-  "rules": {},
+  "jsPlugins": ["./tooling/oxlint-plugin.ts"],
+  "rules": {
+    "flowops/no-nested-ternary": "error",
+    "flowops/no-conditional-spread": "error",
+    "flowops/blank-line-around-if": "error"
+  },
   "env": {
     "builtin": true
   },

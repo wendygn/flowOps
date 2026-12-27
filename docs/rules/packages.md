@@ -7,7 +7,7 @@ Existing packages:
 
 ### `@flowops/agents`
 
-- Structure: `src/core.ts` (`runAgent`, model resolution), `src/harness.ts` (config types), `src/tools/`, `src/evals/`, `src/utils/` (including `loadPromptFile`), `src/index.ts`. The system prompt is markdown referenced by root `harness.config.ts`, not TS.
+- Structure: `src/core.ts` (`runAgent`, model resolution), `src/types.ts` (reusable types), `src/harness.ts` (`defineHarnessConfig`), `src/tools/`, `src/evals/`, `src/utils/` (including `loadPromptFile`), `src/index.ts`. The system prompt is markdown referenced by root `harness.config.ts`, not TS.
 - Plugins live in root `plugins/<name>/` with `manifest.json` + an entry module exporting `tools`; load them with `loadPlugins()` from `@flowops/plugins-client` and pass them to `runAgent({ tools })`.
 - Apps call `runAgent(options)` from `@flowops/agents` (returns an `AgentStream`; consume text/events from it) and must not import `@anvia/*` or provider SDKs directly. Default `maxTurns` is 75; `memory` (with `session`) and `observability` (`lensObservability()` from `@flowops/observability`) are opt-in per call.
 - Tools live in `src/tools/` (use Anvia `createTool`); evals live in `src/evals/`. Export new capabilities from `src/index.ts`.
@@ -25,7 +25,7 @@ Existing packages:
 ## Rules
 
 - Every package is ESM (`"type": "module"`) and strict TypeScript. Non-UI packages build to `dist/` with declarations and export from `dist/`; `@flowops/ui` exports `src/index.ts` directly (still typechecked/buildable).
-- The public API is whatever `src/index.ts` exports. Keep it small; do not deep-import into `src/`.
+- The public API is whatever `src/index.ts` exports. Keep it small; do not deep-import into `src/`. Reusable types belong in `src/types.ts` and are re-exported from `src/index.ts`.
 - Packages must not import from `apps/*` and must not import another package's internals. Depend on `@flowops/*` via `workspace:*`.
 - Keep package `name`, `exports`, and scripts consistent with the existing packages (`build`, `typecheck`).
 - No framework or app-specific assumptions in shared packages (for example, `ui` may depend on React when needed, but must not depend on the platform app).
