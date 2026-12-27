@@ -10,6 +10,9 @@ import type { OpenAICompletionModelId } from "@anvia/openai";
 
 export type AgentObservabilityOptions = NonNullable<AgentOptions["observability"]>;
 
+/** OpenRouter model slugs are provider-qualified strings such as `openai/gpt-4o-mini`. */
+export type OpenRouterModelId = string;
+
 export type HarnessReasoningEffort =
   | "none"
   | "minimal"
@@ -21,7 +24,7 @@ export type HarnessReasoningEffort =
 
 export type HarnessModelConfig = {
   id: string;
-  client: "openai" | "anthropic";
+  client: "openai" | "anthropic" | "openrouter";
   model: string;
   contextWindow: number;
   maxOutputTokens: number;
@@ -36,24 +39,28 @@ export type HarnessConfig = {
   pluginsPath: string;
 };
 
-type RunAgentBaseOptions = {
-  prompt: string | Message;
+type AgentProviderOptions =
+  | { provider?: "openai"; model?: OpenAICompletionModelId }
+  | { provider: "anthropic"; model?: AnthropicCompletionModelId }
+  | { provider: "openrouter"; model?: OpenRouterModelId };
+
+type CreateAgentBaseOptions = {
   agentId?: string;
   name?: string;
   instructions?: string;
   tools?: readonly AgentToolInput[];
   memory?: AgentMemoryOptions;
-  session?: MemoryScope;
   observability?: AgentObservabilityOptions;
   temperature?: number;
   maxTurns?: number;
 };
 
-export type RunAgentOptions = RunAgentBaseOptions &
-  (
-    | { provider?: "openai"; model?: OpenAICompletionModelId }
-    | { provider: "anthropic"; model?: AnthropicCompletionModelId }
-  );
+export type CreateAgentOptions = CreateAgentBaseOptions & AgentProviderOptions;
+
+export type RunAgentOptions = CreateAgentOptions & {
+  prompt: string | Message;
+  session?: MemoryScope;
+};
 
 export type {
   AgentMemoryOptions,

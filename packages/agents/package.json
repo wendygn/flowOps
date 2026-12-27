@@ -11,6 +11,7 @@
   },
   "scripts": {
     "build": "tsc",
+    "eval": "pnpm build && node --env-file-if-exists=../../.env dist/evals/run.js",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
