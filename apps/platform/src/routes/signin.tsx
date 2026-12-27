@@ -22,6 +22,7 @@ function SignIn() {
     const { error } = await authClient.signIn.email({ email, password });
 
     setPending(false);
+
     if (error) {
       setError(error.message ?? "Unable to sign in");
       return;

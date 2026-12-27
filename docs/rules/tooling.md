@@ -6,10 +6,18 @@
   - `pnpm build` — build all projects recursively
   - `pnpm typecheck` — typecheck all projects recursively
   - `pnpm lint` / `pnpm lint:fix` — oxlint
-  - `pnpm format` / `pnpm format:check` — oxfmt
+  - `pnpm format` — `oxlint --fix && oxfmt`; `pnpm format:check` — `oxlint && oxfmt --check`
 - Scope commands to one project with `pnpm --filter @flowops/<name> <script>`.
 - Lint/format config lives only at the root (`.oxlintrc.json`, `.oxfmtrc.json`). Do not add per-app lint/format config.
+- Custom oxlint plugins live in root `tooling/` and are registered via `jsPlugins` in `.oxlintrc.json`. Current `flowops/*` rules: `blank-line-around-if` (autofixable, run by `pnpm format`), `no-nested-ternary`, `no-conditional-spread`. Oxfmt has no custom rule hook, so spacing is enforced through the oxlint layout rule in the format pipeline.
 - Add dependencies to the specific package that uses them (`pnpm --filter <name> add <dep>`); root devDependencies are for repo-wide tooling only.
 - pnpm 12 blocks unapproved install scripts. If install fails with `ERR_PNPM_IGNORED_BUILDS`, review and approve the named package explicitly (record it in `pnpm-workspace.yaml` via `pnpm approve-builds`), never broadly.
 - Generated output (`dist/`, `routeTree.gen.ts`, `node_modules/`) is not committed and not hand-edited.
 - Before finishing a change: run `pnpm format` and the relevant typecheck/build; keep diffs focused.
+
+## Git and PR workflow
+
+- Never commit directly on `main`. Every feature, fix, or new session starts a branch off `main` named `<type>/<short-name>` (for example `feat/agent-memory`, `fix/signin-copy`, `docs/git-workflow`).
+- Do not push until the user explicitly says "push". Local commits are fine; pushing to GitHub is a separate, explicitly requested step.
+- Never push to `main` and never merge locally into `main`. Integration happens only through a pull request on GitHub, and the user merges it.
+- Pushing means: push the current branch, then open a PR against `main` with a short summary of the change and how it was verified. Do not open a PR before the user says "push".

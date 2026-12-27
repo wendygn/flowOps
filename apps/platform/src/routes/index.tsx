@@ -9,12 +9,19 @@ export const Route = createFileRoute("/")({
 function Home() {
   const { data: session, isPending } = authClient.useSession();
 
-  return (
-    <div className="space-y-4">
-      <h1 className="text-2xl font-semibold">flowOps platform</h1>
-      {isPending ? (
+  if (isPending) {
+    return (
+      <div className="space-y-4">
+        <h1 className="text-2xl font-semibold">flowOps platform</h1>
         <p className="text-slate-400">Checking session...</p>
-      ) : session?.user ? (
+      </div>
+    );
+  }
+
+  if (session?.user) {
+    return (
+      <div className="space-y-4">
+        <h1 className="text-2xl font-semibold">flowOps platform</h1>
         <div className="space-y-3">
           <p className="text-slate-300">
             Signed in as <span className="font-medium">{session.user.name}</span> (
@@ -24,16 +31,21 @@ function Home() {
             Sign out
           </Button>
         </div>
-      ) : (
-        <div className="flex gap-3">
-          <Link to="/signin" className="text-slate-100 underline">
-            Sign in
-          </Link>
-          <Link to="/signup" className="text-slate-100 underline">
-            Sign up
-          </Link>
-        </div>
-      )}
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-4">
+      <h1 className="text-2xl font-semibold">flowOps platform</h1>
+      <div className="flex gap-3">
+        <Link to="/signin" className="text-slate-100 underline">
+          Sign in
+        </Link>
+        <Link to="/signup" className="text-slate-100 underline">
+          Sign up
+        </Link>
+      </div>
     </div>
   );
 }
