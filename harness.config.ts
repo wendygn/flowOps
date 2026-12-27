@@ -21,6 +21,14 @@ export default defineHarnessConfig({
       maxOutputTokens: 64000,
       reasoningEffort: "low",
     },
+    {
+      id: "openrouter-gpt-4o-mini",
+      client: "openrouter",
+      model: "openai/gpt-4o-mini",
+      contextWindow: 128000,
+      maxOutputTokens: 16384,
+      temperature: 0.7,
+    },
   ],
   pluginsPath: "./plugins",
 });
