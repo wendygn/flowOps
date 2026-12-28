@@ -2,18 +2,18 @@
 
 Existing packages:
 
-- `@flowops/agents` — agent runtime (Anvia + OpenAI/Anthropic/OpenRouter providers), harness config types, tools, evals, utilities
+- `@flowops/agents` — agent runtime (Anvia + OpenAI/Anthropic/OpenCode/OpenRouter providers), harness config types, tools, evals, utilities
 - `@flowops/plugins-client` — loads root `plugins/` folders (`manifest.json` + entry exporting `tools`)
 
 ### `@flowops/agents`
 
-- Structure: `src/core.ts` (`createAgent`, `runAgent`, model resolution), `src/openrouter.ts` (OpenAI-compatible provider for OpenRouter), `src/types.ts` (reusable types), `src/harness.ts` (`defineHarnessConfig`), `src/tools/`, `src/evals/`, `src/utils/` (including `loadPromptFile`), `src/index.ts`. The system prompt is markdown referenced by root `harness.config.ts`, not TS.
+- Structure: `src/core.ts` (`createAgent`, `runAgent`, model resolution), `src/opencode.ts` (OpenAI-compatible provider for OpenCode Go, used by evals), `src/openrouter.ts` (OpenAI-compatible provider for OpenRouter, kept for app use), `src/types.ts` (reusable types), `src/harness.ts` (`defineHarnessConfig`), `src/tools/`, `src/evals/`, `src/utils/` (including `loadPromptFile`), `src/index.ts`. The system prompt is markdown referenced by root `harness.config.ts`, not TS.
 - Plugins live in root `plugins/<name>/` with `manifest.json` + an entry module exporting `tools`; load them with `loadPlugins()` from `@flowops/plugins-client` and pass them to `runAgent({ tools })`.
-- Apps call `runAgent(options)` from `@flowops/agents` (returns an `AgentStream`; consume text/events from it) and must not import `@anvia/*` or provider SDKs directly. Providers: `openai`, `anthropic`, `openrouter` (OpenRouter model slugs are strings like `openai/gpt-4o-mini`). Default `maxTurns` is 75; `memory` (with `session`) and `observability` (`lensObservability()` from `@flowops/observability`) are opt-in per call.
-- Tools live in `src/tools/` (use Anvia `createTool`); evals live in `src/evals/` (`cases`/`metrics` file + `run.ts` runner using `runEvalCli` and `agentEvalTarget(createAgent(...))`). Run them with `pnpm --filter @flowops/agents eval` (builds, then runs with root `.env`); `EVAL_MODEL` overrides the model. Export new capabilities from `src/index.ts`.
-- Provider keys come from `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` / `OPENROUTER_API_KEY` env vars; never hardcode keys or wire agent calls into routes unless explicitly asked.
+- Apps call `runAgent(options)` from `@flowops/agents` (returns an `AgentStream`; consume text/events from it) and must not import `@anvia/*` or provider SDKs directly. Providers: `openai`, `anthropic`, `opencode` (OpenCode Go model ids like `deepseek-v4.1-flash`), `openrouter` (OpenRouter model slugs are strings like `openai/gpt-4o-mini`). Default `maxTurns` is 75; `memory` (with `session`) and `observability` (`lensObservability()` from `@flowops/observability`) are opt-in per call.
+- Tools live in `src/tools/` (use Anvia `createTool`); evals live in `src/evals/` (`cases`/`metrics` file + `run.ts` runner using `runEvalCli` and `agentEvalTarget(createAgent(...))`). Evals always report through Anvia Lens: the agent gets `observability: lensObservability()`, `runEvalCli` gets `reporters: [lensEvalReporter()]`, and `run.ts` flushes/closes the shared Lens client in a `finally` (see decision 0015). Evals call `provider: "opencode"` with `OPENCODE_API_KEY` from root `.env` (OpenRouter is reserved for app use, see decision 0016). Run them with `pnpm --filter @flowops/agents eval` (builds, then runs with root `.env`); `EVAL_MODEL` overrides the model. Export new capabilities from `src/index.ts`.
+- Provider keys come from `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` / `OPENCODE_API_KEY` / `OPENROUTER_API_KEY` env vars; never hardcode keys or wire agent calls into routes unless explicitly asked.
 - `@flowops/ui` — shared UI components (add only with a second consumer); exports TS source directly so Vite compiles it, and the platform's `styles.css` must keep `@source` pointing at `packages/ui/src`
-- `@flowops/observability` — logging plus optional Anvia Lens tracing (`createLensClient`, `getLensClient`, `lensObservability`) setup for self-hosted Lens in root `docker-compose.lens.yml`
+- `@flowops/observability` — logging plus optional Anvia Lens tracing (`createLensClient`, `getLensClient`, `lensObservability`, `lensEvalReporter`) setup for self-hosted Lens in root `docker-compose.lens.yml`
 - `@flowops/db` — Drizzle + Postgres client, schema, migrations, Anvia Drizzle memory store (`memoryStore`)
 
 ### `@flowops/db`

@@ -1,5 +1,11 @@
 import { LensClient } from "@anvia/lens";
-import type { LensClientOptions, LensObservabilityOptions, LensObserverOptions } from "./types.js";
+import type {
+  LensClientOptions,
+  LensEvalReporter,
+  LensEvalReporterOptions,
+  LensObservabilityOptions,
+  LensObserverOptions,
+} from "./types.js";
 
 export const LENS_OBSERVER_NAME = "lens";
 
@@ -30,4 +36,9 @@ export function lensObservability(observerOptions?: LensObserverOptions): LensOb
     observers: { [LENS_OBSERVER_NAME]: client.observer(observerOptions) },
     primaryTrace: LENS_OBSERVER_NAME,
   };
+}
+
+// Eval results are attached to the Lens trace produced by `lensObservability()`.
+export function lensEvalReporter(options?: LensEvalReporterOptions): LensEvalReporter {
+  return getLensClient().evalReporter(options);
 }

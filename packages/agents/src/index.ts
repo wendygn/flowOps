@@ -1,5 +1,6 @@
 export { DEFAULT_MAX_TURNS, createAgent, resolveModel, runAgent } from "./core.js";
 export { defineHarnessConfig } from "./harness.js";
+export { DEFAULT_OPENCODE_MODEL, OPENCODE_BASE_URL, createOpenCodeProvider } from "./opencode.js";
 export {
   DEFAULT_OPENROUTER_MODEL,
   OPENROUTER_BASE_URL,
@@ -34,6 +35,7 @@ export type {
   MemoryScope,
   Message,
   OpenAICompletionModelId,
+  OpenCodeModelId,
   OpenRouterModelId,
   RunAgentOptions,
 } from "./types.js";

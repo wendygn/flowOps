@@ -7,6 +7,7 @@ import {
 } from "@anvia/core";
 import { anthropic } from "@anvia/anthropic";
 import { openai } from "@anvia/openai";
+import { DEFAULT_OPENCODE_MODEL, createOpenCodeProvider } from "./opencode.js";
 import { DEFAULT_OPENROUTER_MODEL, createOpenRouterProvider } from "./openrouter.js";
 import { builtInTools } from "./tools/index.js";
 import type { CreateAgentOptions, RunAgentOptions } from "./types.js";
@@ -20,6 +21,10 @@ export function resolveModel(options: CreateAgentOptions) {
 
   if (options.provider === "openrouter") {
     return createOpenRouterProvider()(options.model ?? DEFAULT_OPENROUTER_MODEL);
+  }
+
+  if (options.provider === "opencode") {
+    return createOpenCodeProvider()(options.model ?? DEFAULT_OPENCODE_MODEL);
   }
 
   return openai(options.model ?? "gpt-4o-mini");

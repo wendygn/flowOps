@@ -2,4 +2,9 @@ import type { AgentOptions } from "@anvia/core";
 
 export type LensObservabilityOptions = NonNullable<AgentOptions["observability"]>;
 
-export type { LensClientOptions, LensObserverOptions } from "@anvia/lens";
+export type {
+  LensClientOptions,
+  LensEvalReporter,
+  LensEvalReporterOptions,
+  LensObserverOptions,
+} from "@anvia/lens";
