@@ -22,6 +22,14 @@ export default defineHarnessConfig({
       reasoningEffort: "low",
     },
     {
+      id: "opencode-deepseek-v4.1-flash",
+      client: "opencode",
+      model: "deepseek-v4.1-flash",
+      contextWindow: 1000000,
+      maxOutputTokens: 384000,
+      temperature: 0.7,
+    },
+    {
       id: "openrouter-gpt-4o-mini",
       client: "openrouter",
       model: "openai/gpt-4o-mini",

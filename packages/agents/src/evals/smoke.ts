@@ -1,4 +1,4 @@
-import { contains, defineEvalCases } from "@anvia/core/evals";
+import { contains, defineEvalCases } from "./index.js";
 
 export const smokeEvalCases = defineEvalCases([
   {
