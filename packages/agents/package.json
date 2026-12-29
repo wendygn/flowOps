@@ -12,6 +12,7 @@
   "scripts": {
     "build": "tsc",
     "eval": "pnpm build && node --env-file-if-exists=../../.env dist/evals/run.js",
+    "eval:wa": "pnpm build && node --env-file-if-exists=../../.env dist/evals/wa-orders-run.js",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
