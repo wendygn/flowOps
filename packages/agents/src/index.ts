@@ -7,6 +7,13 @@ export {
   createOpenRouterProvider,
 } from "./openrouter.js";
 export { builtInTools } from "./tools/index.js";
+export {
+  createWaOrderAgent,
+  extractWaOrders,
+  WA_ORDER_AGENT_ID,
+  WA_ORDER_PROMPT_PATH,
+} from "./orders/extract.js";
+export { waOrderExtractionSchema, waOrderItemSchema, waOrderUnitSchema } from "./orders/schema.js";
 export { isAgentResponse, loadPromptFile } from "./utils/index.js";
 export {
   EvalOutcome,
@@ -17,8 +24,21 @@ export {
   printEvalResult,
   runEvalCli,
   runEvalSuite,
+  schemaMatch,
 } from "./evals/index.js";
-export type { EvalCase } from "./evals/index.js";
+export type { EvalCase, EvalMetric } from "./evals/index.js";
+export type {
+  WaOrderEvalExpected,
+  WaOrderEvalInput,
+  WaOrderEvalOutput,
+  WaOrderFieldCheck,
+} from "./evals/types.js";
+export type {
+  CreateWaOrderAgentOptions,
+  WaOrderExtraction,
+  WaOrderItem,
+  WaOrderUnit,
+} from "./orders/types.js";
 export type {
   AgentMemoryOptions,
   AgentObservabilityOptions,
@@ -26,6 +46,7 @@ export type {
   AgentResponse,
   AgentStream,
   AgentStreamEvent,
+  AgentProviderOptions,
   AgentToolInput,
   AnthropicCompletionModelId,
   CreateAgentOptions,

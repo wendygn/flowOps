@@ -16,7 +16,7 @@ const agent = createAgent({
   instructions,
   provider: "opencode",
   model: process.env.EVAL_MODEL,
-  observability: lensObservability(),
+  observability: lensObservability({ captureMode: "full" }),
 });
 
 try {
@@ -26,7 +26,7 @@ try {
     cases: smokeEvalCases,
     target: agentEvalTarget(agent),
     metrics: smokeEvalMetrics,
-    reporters: [lensEvalReporter()],
+    reporters: [lensEvalReporter({ includePayloads: true, includeMetadata: true })],
     exitCode: true,
   });
 } finally {

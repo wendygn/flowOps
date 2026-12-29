@@ -4,6 +4,7 @@ import type {
   AgentToolInput,
   MemoryScope,
   Message,
+  ZodSchema,
 } from "@anvia/core";
 import type { AnthropicCompletionModelId } from "@anvia/anthropic";
 import type { OpenAICompletionModelId } from "@anvia/openai";
@@ -42,26 +43,28 @@ export type HarnessConfig = {
   pluginsPath: string;
 };
 
-type AgentProviderOptions =
+export type AgentProviderOptions =
   | { provider?: "openai"; model?: OpenAICompletionModelId }
   | { provider: "anthropic"; model?: AnthropicCompletionModelId }
   | { provider: "opencode"; model?: OpenCodeModelId }
   | { provider: "openrouter"; model?: OpenRouterModelId };
 
-type CreateAgentBaseOptions = {
+type CreateAgentBaseOptions<Output> = {
   agentId?: string;
   name?: string;
   instructions?: string;
   tools?: readonly AgentToolInput[];
   memory?: AgentMemoryOptions;
   observability?: AgentObservabilityOptions;
+  outputSchema?: ZodSchema<Output>;
   temperature?: number;
   maxTurns?: number;
 };
 
-export type CreateAgentOptions = CreateAgentBaseOptions & AgentProviderOptions;
+export type CreateAgentOptions<Output = string> = CreateAgentBaseOptions<Output> &
+  AgentProviderOptions;
 
-export type RunAgentOptions = CreateAgentOptions & {
+export type RunAgentOptions<Output = string> = CreateAgentOptions<Output> & {
   prompt: string | Message;
   session?: MemoryScope;
 };
