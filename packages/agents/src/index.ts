@@ -7,12 +7,7 @@ export {
   createOpenRouterProvider,
 } from "./openrouter.js";
 export { builtInTools } from "./tools/index.js";
-export {
-  createWaOrderAgent,
-  extractWaOrders,
-  WA_ORDER_AGENT_ID,
-  WA_ORDER_PROMPT_PATH,
-} from "./orders/extract.js";
+export { createWaOrderAgent, extractWaOrders, WA_ORDER_AGENT_ID } from "./orders/extract.js";
 export { waOrderExtractionSchema, waOrderItemSchema, waOrderUnitSchema } from "./orders/schema.js";
 export { isAgentResponse, loadPromptFile } from "./utils/index.js";
 export {

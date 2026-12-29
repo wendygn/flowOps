@@ -1,16 +1,12 @@
-import path from "node:path";
-import { fileURLToPath } from "node:url";
 import { getLensClient, lensEvalReporter, lensObservability } from "@flowops/observability";
 import { resolveModel } from "../core.js";
 import { createWaOrderAgent } from "../orders/extract.js";
 import { agentEvalTarget, runEvalCli } from "./index.js";
 import { createWaOrderEvalMetrics, waOrderEvalCases } from "./wa-orders.js";
 
-const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../..");
 const lens = getLensClient();
 
 const agent = createWaOrderAgent({
-  rootDir: repoRoot,
   provider: "opencode",
   model: process.env.EVAL_MODEL,
   observability: lensObservability({ captureMode: "full" }),
