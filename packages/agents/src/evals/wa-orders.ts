@@ -215,6 +215,277 @@ ditunggu besok jam 10`,
       forbiddenTerms: ["shock", "yss", "berapa"],
     },
   },
+  {
+    id: "wa-at-06",
+    input: `WA-AT-06
+
+[Customer 08:50]
+Toko Anugrah Motor
+@2 blok Mega Pro New
+@1 blok Supra X 125
+@3 set roller Mio M3 10 gr
+kampas rem depan Beat FI 4 set
+besok jam 11`,
+    expected: {
+      bkl: "Toko Anugrah Motor",
+      itemCount: 4,
+      urgen: true,
+      requiredTerms: [
+        "toko anugrah motor",
+        "blok",
+        "mega pro new",
+        "supra x 125",
+        "roller",
+        "mio m3",
+        "kampas rem depan",
+        "beat fi",
+        "semua",
+      ],
+      sequence: ["mega pro new", "supra x 125", "roller", "kampas rem depan"],
+      fieldChecks: [
+        { term: "blok", quantity: 2, satuan: "pcs", merek: "semua", motor: "mega pro new" },
+        { term: "blok", quantity: 1, satuan: "pcs", merek: "semua", motor: "supra x 125" },
+        { term: "roller", quantity: 3, satuan: "set", merek: "semua", motor: "mio m3" },
+        {
+          term: "kampas rem depan",
+          quantity: 4,
+          satuan: "set",
+          merek: null,
+          motor: "beat fi",
+        },
+      ],
+      forbiddenTerms: ["@"],
+    },
+  },
+  {
+    id: "wa-at-07",
+    input: `WA-AT-07
+
+[Customer 08:58]
+UD Makmur Sentosa
+@2 blok Mega Pro New
+@4 set kampas rem depan Beat FI
+kampas rem belakang Beat FI 4 set honda genuine
+busi NGK Beat FI 1 dus
+besok jam 2 siang`,
+    expected: {
+      bkl: "UD Makmur Sentosa",
+      itemCount: 4,
+      urgen: false,
+      requiredTerms: [
+        "ud makmur sentosa",
+        "blok",
+        "mega pro new",
+        "kampas rem depan",
+        "kampas rem belakang",
+        "honda genuine",
+        "busi",
+        "ngk",
+        "beat fi",
+        "semua",
+      ],
+      sequence: ["mega pro new", "kampas rem depan", "kampas rem belakang", "busi"],
+      fieldChecks: [
+        { term: "blok", quantity: 2, satuan: "pcs", merek: "semua", motor: "mega pro new" },
+        {
+          term: "kampas rem depan",
+          quantity: 4,
+          satuan: "set",
+          merek: "semua",
+          motor: "beat fi",
+        },
+        {
+          term: "kampas rem belakang",
+          quantity: 4,
+          satuan: "set",
+          merek: "honda genuine",
+          motor: "beat fi",
+        },
+        { term: "busi", quantity: 1, satuan: "dus", merek: "ngk", motor: "beat fi" },
+      ],
+      forbiddenTerms: ["@"],
+    },
+  },
+  {
+    id: "wa-at-08",
+    input: `WA-AT-08
+
+[Customer 09:06]
+pagi, Toko Sinar Baru order:
+@2 blok Mega Pro New
+@2 set shock belakang Beat FI
+kampas rem belakang Beat FI 6 set
+
+[Customer 09:07]
+yang pakai @ semua merek ya
+
+[Customer 09:08]
+besok jam 10`,
+    expected: {
+      bkl: "Toko Sinar Baru",
+      itemCount: 3,
+      urgen: true,
+      requiredTerms: [
+        "toko sinar baru",
+        "blok",
+        "mega pro new",
+        "shock belakang",
+        "kampas rem belakang",
+        "beat fi",
+        "semua",
+      ],
+      sequence: ["mega pro new", "shock belakang", "kampas rem belakang"],
+      fieldChecks: [
+        { term: "blok", quantity: 2, satuan: "pcs", merek: "semua", motor: "mega pro new" },
+        { term: "shock belakang", quantity: 2, satuan: "set", merek: "semua", motor: "beat fi" },
+        {
+          term: "kampas rem belakang",
+          quantity: 6,
+          satuan: "set",
+          merek: null,
+          motor: "beat fi",
+        },
+      ],
+      forbiddenTerms: ["@", "yang pakai"],
+    },
+  },
+  {
+    id: "wa-at-09",
+    input: `WA-AT-09
+
+[Customer 09:15]
+Toko Sinar Jaya
+@6 ban luar Beat FI 90/80-14
+@6 ban dalam Beat FI 80/90-14
+@2 dus oli gardan Beat FI 120ml
+@10 filter udara Beat FI
+@10 busi Beat FI
+besok jam 9 pagi`,
+    expected: {
+      bkl: "Toko Sinar Jaya",
+      itemCount: 5,
+      urgen: true,
+      requiredTerms: [
+        "toko sinar jaya",
+        "ban luar",
+        "ban dalam",
+        "oli gardan",
+        "filter udara",
+        "busi",
+        "beat fi",
+        "semua",
+      ],
+      sequence: ["ban luar", "ban dalam", "oli gardan", "filter udara", "busi"],
+      fieldChecks: [
+        { term: "ban luar", quantity: 6, satuan: "pcs", merek: "semua", motor: "beat fi" },
+        { term: "ban dalam", quantity: 6, satuan: "pcs", merek: "semua", motor: "beat fi" },
+        { term: "oli gardan", quantity: 2, satuan: "dus", merek: "semua", motor: "beat fi" },
+        {
+          term: "filter udara",
+          quantity: 10,
+          satuan: "pcs",
+          merek: "semua",
+          motor: "beat fi",
+        },
+        { term: "busi", quantity: 10, satuan: "pcs", merek: "semua", motor: "beat fi" },
+      ],
+      forbiddenTerms: ["@"],
+    },
+  },
+  {
+    id: "wa-at-10",
+    input: `WA-AT-10
+
+[Customer 09:22]
+Bengkel Maju Jaya
+@10 set kampas rem depan NMAX
+@10 set kampas rem belakang NMAX
+shock belakang YSS NMAX 2 set
+@20 bearing roda depan NMAX`,
+    expected: {
+      bkl: "Bengkel Maju Jaya",
+      itemCount: 4,
+      urgen: false,
+      requiredTerms: [
+        "bengkel maju jaya",
+        "kampas rem depan",
+        "kampas rem belakang",
+        "shock belakang",
+        "yss",
+        "bearing roda depan",
+        "nmax",
+        "semua",
+      ],
+      sequence: ["kampas rem depan", "kampas rem belakang", "shock belakang", "bearing roda depan"],
+      fieldChecks: [
+        {
+          term: "kampas rem depan",
+          quantity: 10,
+          satuan: "set",
+          merek: "semua",
+          motor: "nmax",
+        },
+        {
+          term: "kampas rem belakang",
+          quantity: 10,
+          satuan: "set",
+          merek: "semua",
+          motor: "nmax",
+        },
+        { term: "shock belakang", quantity: 2, satuan: "set", merek: "yss", motor: "nmax" },
+        {
+          term: "bearing roda depan",
+          quantity: 20,
+          satuan: "pcs",
+          merek: "semua",
+          motor: "nmax",
+        },
+      ],
+      forbiddenTerms: ["@"],
+    },
+  },
+  {
+    id: "wa-at-11",
+    input: `WA-AT-11
+
+[Customer 09:30]
+Toko Sumber Rejeki
+@5 dus oli gardan Beat FI 120ml
+@2 dus busi Beat FI
+kampas rem depan Beat FI 4 set
+oli mesin AHM 0.8l 2 dus
+besok jam 8 pagi`,
+    expected: {
+      bkl: "Toko Sumber Rejeki",
+      itemCount: 4,
+      urgen: true,
+      requiredTerms: [
+        "toko sumber rejeki",
+        "oli gardan",
+        "busi",
+        "kampas rem depan",
+        "oli mesin",
+        "ahm",
+        "beat fi",
+        "semua",
+        "dus",
+      ],
+      sequence: ["oli gardan", "busi", "kampas rem depan", "oli mesin"],
+      fieldChecks: [
+        { term: "oli gardan", quantity: 5, satuan: "dus", merek: "semua", motor: "beat fi" },
+        { term: "busi", quantity: 2, satuan: "dus", merek: "semua", motor: "beat fi" },
+        {
+          term: "kampas rem depan",
+          quantity: 4,
+          satuan: "set",
+          merek: null,
+          motor: "beat fi",
+        },
+        { term: "oli mesin", quantity: 2, satuan: "dus", merek: "ahm" },
+      ],
+      forbiddenTerms: ["@"],
+    },
+  },
 ];
 
 export const waOrderEvalCases = defineEvalCases(waOrderCases);
@@ -261,19 +532,39 @@ function checkFieldValues(
 
   for (const check of checks) {
     const needle = normalize(check.term);
-    const matches = items.filter((item) => normalize(item.namaItem).includes(needle));
+    const termMatches = items.filter((item) => normalize(item.namaItem).includes(needle));
 
-    if (matches.length === 0) {
+    if (termMatches.length === 0) {
       problems.push(`item "${check.term}" tidak ditemukan`);
       continue;
     }
+
+    const expectedMotor = check.motor;
+    const matches =
+      expectedMotor === undefined
+        ? termMatches
+        : termMatches.filter((item) =>
+            normalize(item.namaMotor ?? "").includes(normalize(expectedMotor)),
+          );
 
     if (matches.length > 1) {
       problems.push(`item "${check.term}" duplikat (${matches.length})`);
       continue;
     }
 
-    const item = matches[0];
+    if (matches.length === 0 && termMatches.length > 1) {
+      problems.push(
+        `item "${check.term}" dengan motor "${expectedMotor ?? "apa pun"}" tidak ditemukan`,
+      );
+      continue;
+    }
+
+    const item = matches[0] ?? termMatches[0];
+
+    if (item === undefined) {
+      problems.push(`item "${check.term}" tidak ditemukan`);
+      continue;
+    }
 
     if (check.quantity !== undefined && item.quantity !== check.quantity) {
       problems.push(`${check.term} qty=${item.quantity}, harus ${check.quantity}`);
@@ -283,11 +574,16 @@ function checkFieldValues(
       problems.push(`${check.term} satuan=${item.satuan}, harus ${check.satuan}`);
     }
 
-    if (
-      check.merek !== undefined &&
-      !normalize(item.merekItem ?? "").includes(normalize(check.merek))
-    ) {
-      problems.push(`${check.term} merek=${item.merekItem ?? "null"}, harus ${check.merek}`);
+    if (check.merek !== undefined) {
+      const actualMerek = item.merekItem;
+
+      if (check.merek === null) {
+        if (actualMerek !== null) {
+          problems.push(`${check.term} merek=${actualMerek}, harus null`);
+        }
+      } else if (normalize(actualMerek ?? "") !== normalize(check.merek)) {
+        problems.push(`${check.term} merek=${actualMerek ?? "null"}, harus ${check.merek}`);
+      }
     }
 
     if (

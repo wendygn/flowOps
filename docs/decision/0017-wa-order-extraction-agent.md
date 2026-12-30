@@ -10,13 +10,13 @@ We need an agent that turns WhatsApp order chats into ordered rows and an eval s
   - `waOrderExtractionSchema` (Zod) is passed as Anvia `outputSchema` so `agent.generate()` returns validated `{ bkl: string, items: WaOrderItem[] }`.
   - `createWaOrderAgent(options)` loads `prompts/wa-order-extraction.md`; `extractWaOrders(chat, options)` runs one chat.
 - `createAgent` / `runAgent` are generic and accept `outputSchema` (default output stays `string`).
-- Evals live in `packages/agents/src/evals/wa-orders.ts` with cases `wa-v01`..`wa-v05` and run via `pnpm --filter @flowops/agents eval:wa`.
-- Metric mapping from Lens built-in metric categories:
-  - Text & structure: `schemaMatch` (`output_schema`), `requiredFields` (`required_fields`), `notBlank` (`not_blank`), `containsAll` (`expected_terms`), `exactMatch` (`item_count`).
-  - Custom judgments: `predicate` rules for `field_shape`, `order_metadata`, `sequence_order`, `field_values`, `no_forbidden_terms`.
+- Evals live in `packages/agents/src/evals/wa-orders.ts` with cases `wa-v01`..`wa-v05` plus `@`-brand cases `wa-at-06`..`wa-at-11` (including `@N dus`), and run via `pnpm --filter @flowops/agents eval:wa`.
+- Metric mapping from Lens built-in metric categories (https://docs.anvia.dev/lens/):
+  - Text & structure: `schemaMatch` (`output_schema`), `requiredFields` (`required_fields`), `notBlank` (`not_blank`), `containsAll` (`expected_terms`), `exactMatch` (`item_count`). `schemaMatch` validates the parsed `AgentResponse.output` object (no `parseJson`), while `jsonCorrectness` is reserved for JSON text.
+  - Predicate rules: `field_shape`, `order_metadata`, `sequence_order`, `field_values` (checks quantity, satuan, motor, and merek including exact `"semua"` for `@` items and `null` for unbranded non-`@` items), `no_forbidden_terms` (also rejects leaked `@`).
   - Agent trajectories: `maxTurns`, `maxTokens`, `maxDurationMs`.
-  - Optional LLM judgment: `llmScore` (`extraction_quality`, required: false) via `createJudgeMetrics`.
-- The eval runner passes `observability: lensObservability({ captureMode: "full" })` and `reporters: [lensEvalReporter({ includePayloads: true, includeMetadata: true })]` so each case produces a Lens trace with prompt/output bodies and scores attached (Lens defaults to `safe` capture, which hides prompt/response bodies).
+  - Optional LLM judge: `llmScore` (`extraction_quality`, required: false) via `createJudgeMetrics`.
+- The eval runner passes `observability: lensObservability({ captureMode: "full" })` and `reporters: [lensEvalReporter({ includePayloads: true, includeMetadata: true, onMissingTrace: "throw" })]` with `reporterErrorPolicy: "throw"`, so each case must link to a Lens trace and gets prompt/output bodies plus scores attached.
 
 ## Consequences
 

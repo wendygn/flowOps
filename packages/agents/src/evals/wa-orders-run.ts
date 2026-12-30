@@ -9,6 +9,7 @@ const lens = getLensClient();
 const agent = createWaOrderAgent({
   provider: "opencode",
   model: process.env.EVAL_MODEL,
+  temperature: 0,
   observability: lensObservability({ captureMode: "full" }),
 });
 
@@ -17,12 +18,19 @@ const judgeModel = resolveModel({ provider: "opencode", model: process.env.EVAL_
 try {
   await runEvalCli({
     name: "wa-order-extraction",
-    run: { datasetName: "wa-order-chats", datasetVersion: "v1" },
+    run: { datasetName: "wa-order-chats", datasetVersion: "v3" },
     argv: true,
     cases: waOrderEvalCases,
     target: agentEvalTarget(agent),
     metrics: createWaOrderEvalMetrics({ judgeModel }),
-    reporters: [lensEvalReporter({ includePayloads: true, includeMetadata: true })],
+    reporters: [
+      lensEvalReporter({
+        includePayloads: true,
+        includeMetadata: true,
+        onMissingTrace: "throw",
+      }),
+    ],
+    reporterErrorPolicy: "throw",
     exitCode: true,
   });
 } finally {
