@@ -16,4 +16,4 @@ Evals ran with `runEvalCli` and only printed to stdout. We want every eval resul
 
 - Local runs without Lens env vars behave as before (stdout only).
 - With Lens configured (`ANVIA_LENS_BASE_URL`, `ANVIA_LENS_PUBLIC_KEY`, `ANVIA_LENS_SECRET_KEY`), eval scores appear on the matching Lens trace.
-- The eval script needs both `OPENROUTER_API_KEY` (model) and, optionally, Lens credentials.
+- The eval script needs `OPENCODE_API_KEY` (model, see decision 0016) and, optionally, Lens credentials.

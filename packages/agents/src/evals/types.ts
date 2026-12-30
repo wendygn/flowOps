@@ -5,7 +5,7 @@ export type WaOrderFieldCheck = {
   term: string;
   quantity?: number;
   satuan?: WaOrderUnit;
-  merek?: string;
+  merek?: string | null;
   motor?: string;
 };
 

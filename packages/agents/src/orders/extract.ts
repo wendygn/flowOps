@@ -1,21 +1,25 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { createAgent } from "../core.js";
 import { loadPromptFile } from "../utils/prompt.js";
 import { waOrderExtractionSchema } from "./schema.js";
 import type { CreateWaOrderAgentOptions, WaOrderExtraction } from "./types.js";
 
 export const WA_ORDER_AGENT_ID = "wa-order-extractor";
-export const WA_ORDER_PROMPT_PATH = "prompts/wa-order-extraction.md";
+
+const WA_ORDER_PROMPT_PATH = "prompts/wa-order-extraction.md";
+// Resolve from this module's location so the prompt works regardless of process.cwd().
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../..");
 
 export function createWaOrderAgent(options: CreateWaOrderAgentOptions) {
-  const { rootDir = process.cwd(), ...agentOptions } = options;
-  const instructions = loadPromptFile(WA_ORDER_PROMPT_PATH, rootDir);
+  const instructions = loadPromptFile(WA_ORDER_PROMPT_PATH, REPO_ROOT);
 
   return createAgent({
     agentId: WA_ORDER_AGENT_ID,
     name: "WA Order Extractor",
     instructions,
     outputSchema: waOrderExtractionSchema,
-    ...agentOptions,
+    ...options,
   });
 }
 

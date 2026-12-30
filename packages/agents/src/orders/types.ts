@@ -18,7 +18,6 @@ export type WaOrderExtraction = {
 };
 
 export type CreateWaOrderAgentOptions = AgentProviderOptions & {
-  rootDir?: string;
   agentId?: string;
   observability?: AgentObservabilityOptions;
   temperature?: number;
