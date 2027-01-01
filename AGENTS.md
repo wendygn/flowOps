@@ -49,10 +49,11 @@ If rules conflict with the request or with reality, stop and fix the rule + deci
 
 ## Git and PR workflow
 
-- Never commit on `main`. Start a branch off `main` for every feature, fix, or session: `<type>/<short-name>` (see `docs/rules/tooling.md`).
+- Before starting any task, sync with GitHub: `git fetch origin`, then start the branch from the latest `origin/main` (or rebase an existing branch on `origin/main`). Never work from a stale `main` (see `docs/rules/tooling.md`).
+- Never commit on `main`. Start a branch off the latest `origin/main` for every feature, fix, or session: `<type>/<short-name>` (see `docs/rules/tooling.md`).
 - Do not push until the user explicitly says "push". Local branches and local commits are fine.
 - Never push to `main`, never merge into `main` locally. Integration only through a PR on GitHub that the user merges.
-- When the user says "push": push the current branch and open a PR against `main`. Do not push or open a PR unprompted.
+- When the user says "push": confirm the branch is up to date with `origin/main`, push the current branch and open a PR against `main`. Do not push or open a PR unprompted.
 
 ## Before finishing
 

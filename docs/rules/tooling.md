@@ -17,7 +17,10 @@
 
 ## Git and PR workflow
 
-- Never commit directly on `main`. Every feature, fix, or new session starts a branch off `main` named `<type>/<short-name>` (for example `feat/agent-memory`, `fix/signin-copy`, `docs/git-workflow`).
+- Before starting any task, sync with GitHub: `git fetch origin` and start the branch from the latest `origin/main` (`git switch -c <type>/<short-name> origin/main`). Never branch from a stale local `main`.
+- When continuing an existing branch, rebase it on `origin/main` (`git rebase origin/main`) before working; resolve conflicts locally. If the branch was already pushed, update it with `git push --force-with-lease` after the rebase.
+- Never commit directly on `main`. Every feature, fix, or new session starts a branch off the latest `origin/main` named `<type>/<short-name>` (for example `feat/agent-memory`, `fix/signin-copy`, `docs/git-workflow`).
+- Before pushing, confirm the branch is up to date with `origin/main` so the PR does not conflict.
 - Do not push until the user explicitly says "push". Local commits are fine; pushing to GitHub is a separate, explicitly requested step.
 - Never push to `main` and never merge locally into `main`. Integration happens only through a pull request on GitHub, and the user merges it.
 - Pushing means: push the current branch, then open a PR against `main` with a short summary of the change and how it was verified. Do not open a PR before the user says "push".
