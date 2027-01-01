@@ -1,24 +1,39 @@
-import { createRootRoute, Link, Outlet } from "@tanstack/react-router";
+import { createRootRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
 
 export const Route = createRootRoute({
-  component: () => (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
-      <header className="flex items-center justify-between border-b border-slate-800 px-6 py-4">
+  component: RootLayout,
+});
+
+function RootLayout() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const isAuthPage = pathname === "/signin" || pathname === "/signup";
+
+  if (isAuthPage) {
+    return (
+      <div className="min-h-dvh bg-white text-slate-900">
+        <Outlet />
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-dvh bg-slate-50 text-slate-900">
+      <header className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200/70 bg-white/80 px-5 py-3 backdrop-blur">
         <Link to="/" className="font-semibold tracking-tight">
           flowOps
         </Link>
-        <nav className="flex gap-4 text-sm text-slate-400">
-          <Link to="/signin" className="hover:text-slate-100">
-            Sign in
+        <nav className="flex items-center gap-4 text-sm text-slate-500">
+          <Link to="/signin" className="transition-colors hover:text-slate-900">
+            Masuk
           </Link>
-          <Link to="/signup" className="hover:text-slate-100">
-            Sign up
+          <Link to="/signup" className="transition-colors hover:text-slate-900">
+            Daftar
           </Link>
         </nav>
       </header>
-      <main className="p-6">
+      <main className="mx-auto max-w-5xl px-5 py-8 sm:px-8">
         <Outlet />
       </main>
     </div>
-  ),
-});
+  );
+}

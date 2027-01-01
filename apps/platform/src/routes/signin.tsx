@@ -1,7 +1,10 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
-import { Button, Input } from "@flowops/ui";
+import { Button } from "@flowops/ui";
 import { authClient } from "../lib/auth-client";
+import { AuthLayout } from "../modules/auth/components/auth-layout";
+import { EmailField } from "../modules/auth/components/email-field";
+import { PasswordField } from "../modules/auth/components/password-field";
 
 export const Route = createFileRoute("/signin")({
   component: SignIn,
@@ -24,7 +27,7 @@ function SignIn() {
     setPending(false);
 
     if (error) {
-      setError(error.message ?? "Unable to sign in");
+      setError(error.message ?? "Gagal masuk. Coba lagi.");
       return;
     }
 
@@ -32,22 +35,28 @@ function SignIn() {
   }
 
   return (
-    <div className="mx-auto max-w-sm space-y-6">
-      <div className="space-y-1">
-        <h1 className="text-2xl font-semibold">Sign in</h1>
-        <p className="text-sm text-slate-400">Welcome back to flowOps.</p>
-      </div>
-
+    <AuthLayout
+      title="Masuk dengan email"
+      subtitle="Masuk untuk mencatat dan memproses orderan."
+      footer={
+        <>
+          Belum punya akun?{" "}
+          <Link to="/signup" className="font-medium text-slate-900 underline underline-offset-4">
+            Daftar
+          </Link>
+        </>
+      }
+    >
       <form className="space-y-4" onSubmit={onSubmit}>
         <div className="space-y-1.5">
-          <label htmlFor="email" className="text-sm text-slate-300">
+          <label htmlFor="email" className="sr-only">
             Email
           </label>
-          <Input
+          <EmailField
             id="email"
             name="email"
-            type="email"
             autoComplete="email"
+            placeholder="Email"
             required
             value={email}
             onChange={(event) => setEmail(event.target.value)}
@@ -55,33 +64,33 @@ function SignIn() {
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor="password" className="text-sm text-slate-300">
-            Password
+          <label htmlFor="password" className="sr-only">
+            Kata sandi
           </label>
-          <Input
+          <PasswordField
             id="password"
             name="password"
-            type="password"
             autoComplete="current-password"
+            placeholder="Kata sandi"
             required
             value={password}
             onChange={(event) => setPassword(event.target.value)}
           />
         </div>
 
-        {error ? <p className="text-sm text-red-400">{error}</p> : null}
+        {error ? (
+          <p
+            role="alert"
+            className="rounded-lg border border-red-100 bg-red-50 px-3 py-2 text-sm text-red-600"
+          >
+            {error}
+          </p>
+        ) : null}
 
         <Button type="submit" className="w-full" disabled={pending}>
-          {pending ? "Signing in..." : "Sign in"}
+          {pending ? "Memproses..." : "Masuk"}
         </Button>
       </form>
-
-      <p className="text-sm text-slate-400">
-        Need an account?{" "}
-        <Link to="/signup" className="text-slate-100 underline">
-          Sign up
-        </Link>
-      </p>
-    </div>
+    </AuthLayout>
   );
 }
