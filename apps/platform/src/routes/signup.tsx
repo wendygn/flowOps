@@ -2,6 +2,9 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { Button, Input } from "@flowops/ui";
 import { authClient } from "../lib/auth-client";
+import { AuthLayout } from "../modules/auth/components/auth-layout";
+import { EmailField } from "../modules/auth/components/email-field";
+import { PasswordField } from "../modules/auth/components/password-field";
 
 export const Route = createFileRoute("/signup")({
   component: SignUp,
@@ -23,8 +26,9 @@ function SignUp() {
     const { error } = await authClient.signUp.email({ name, email, password });
 
     setPending(false);
+
     if (error) {
-      setError(error.message ?? "Unable to sign up");
+      setError(error.message ?? "Gagal mendaftar. Coba lagi.");
       return;
     }
 
@@ -32,36 +36,61 @@ function SignUp() {
   }
 
   return (
-    <div className="mx-auto max-w-sm space-y-6">
-      <div className="space-y-1">
-        <h1 className="text-2xl font-semibold">Sign up</h1>
-        <p className="text-sm text-slate-400">Create your flowOps account.</p>
-      </div>
-
+    <AuthLayout
+      title="Buat akun baru"
+      subtitle="Daftar untuk mulai memakai flowOps."
+      footer={
+        <>
+          Sudah punya akun?{" "}
+          <Link to="/signin" className="font-medium text-slate-900 underline underline-offset-4">
+            Masuk
+          </Link>
+        </>
+      }
+    >
       <form className="space-y-4" onSubmit={onSubmit}>
         <div className="space-y-1.5">
-          <label htmlFor="name" className="text-sm text-slate-300">
-            Name
+          <label htmlFor="name" className="sr-only">
+            Nama lengkap
           </label>
-          <Input
-            id="name"
-            name="name"
-            autoComplete="name"
-            required
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-          />
+          <div className="relative">
+            <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-5 w-5"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
+              </svg>
+            </span>
+            <Input
+              id="name"
+              name="name"
+              autoComplete="name"
+              placeholder="Nama lengkap"
+              className="pl-11"
+              required
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+            />
+          </div>
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor="email" className="text-sm text-slate-300">
+          <label htmlFor="email" className="sr-only">
             Email
           </label>
-          <Input
+          <EmailField
             id="email"
             name="email"
-            type="email"
             autoComplete="email"
+            placeholder="Email"
             required
             value={email}
             onChange={(event) => setEmail(event.target.value)}
@@ -69,14 +98,14 @@ function SignUp() {
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor="password" className="text-sm text-slate-300">
-            Password
+          <label htmlFor="password" className="sr-only">
+            Kata sandi
           </label>
-          <Input
+          <PasswordField
             id="password"
             name="password"
-            type="password"
             autoComplete="new-password"
+            placeholder="Kata sandi (8+ karakter)"
             required
             minLength={8}
             value={password}
@@ -84,19 +113,19 @@ function SignUp() {
           />
         </div>
 
-        {error ? <p className="text-sm text-red-400">{error}</p> : null}
+        {error ? (
+          <p
+            role="alert"
+            className="rounded-lg border border-red-100 bg-red-50 px-3 py-2 text-sm text-red-600"
+          >
+            {error}
+          </p>
+        ) : null}
 
         <Button type="submit" className="w-full" disabled={pending}>
-          {pending ? "Creating account..." : "Sign up"}
+          {pending ? "Membuat akun..." : "Daftar"}
         </Button>
       </form>
-
-      <p className="text-sm text-slate-400">
-        Already have an account?{" "}
-        <Link to="/signin" className="text-slate-100 underline">
-          Sign in
-        </Link>
-      </p>
-    </div>
+    </AuthLayout>
   );
 }
