@@ -35,16 +35,24 @@ If rules conflict with the request or with reality, stop and fix the rule + deci
 - Promote code to a shared package only when there is a second real consumer. Keep one-off code where it is used.
 - Never hand-edit generated files: `dist/`, `apps/platform/src/routeTree.gen.ts`.
 - Harness config lives at root: `harness.config.ts` (models, prompt path, plugins path), prompt markdown in `prompts/`, tools in `plugins/<name>/` (`manifest.json` + entry exporting `tools`, loaded via `@flowops/plugins-client`). Do not hardcode system prompts or plugin tool lists in app code.
+- Reusable types belong in `types.ts` per package/module, not inline in runtime files. No nested ternaries; no conditional spread operators; blank lines above and below `if` statements (enforced by `flowops/*` oxlint rules).
 - Do not add speculative abstractions, empty placeholder files, or libraries "for later".
 
 ## Tooling constraints
 
 - Use pnpm only. Target scripts: `pnpm --filter @flowops/<name> <script>`.
 - Root entry points: `pnpm dev`, `pnpm build`, `pnpm typecheck`, `pnpm lint`, `pnpm lint:fix`, `pnpm format`, `pnpm format:check`.
-- Root owns lint/format config (`.oxlintrc.json`, `.oxfmtrc.json`); do not add per-project config.
+- Root owns lint/format config (`.oxlintrc.json`, `.oxfmtrc.json`); do not add per-project config. Custom oxlint rules live in root `tooling/` and are registered via `jsPlugins`.
 - Install deps in the project that uses them. Root devDeps are for repo-wide tooling only.
 - Never approve install scripts broadly; if `ERR_PNPM_IGNORED_BUILDS` appears, review the exact package and approve only that one.
 - ESM + strict TypeScript everywhere. Avoid `any`.
+
+## Git and PR workflow
+
+- Never commit on `main`. Start a branch off `main` for every feature, fix, or session: `<type>/<short-name>` (see `docs/rules/tooling.md`).
+- Do not push until the user explicitly says "push". Local branches and local commits are fine.
+- Never push to `main`, never merge into `main` locally. Integration only through a PR on GitHub that the user merges.
+- When the user says "push": push the current branch and open a PR against `main`. Do not push or open a PR unprompted.
 
 ## Before finishing
 
@@ -52,3 +60,4 @@ If rules conflict with the request or with reality, stop and fix the rule + deci
 2. Run relevant `pnpm --filter ... typecheck` (or `pnpm typecheck`) and build for touched projects.
 3. Run `pnpm lint`.
 4. Confirm the change follows the relevant rule files and that docs were updated if reality changed.
+5. Confirm work is on a branch (not `main`) and nothing was pushed.

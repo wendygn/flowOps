@@ -11,6 +11,7 @@ apps/api/src/
     router.ts                 # Hono routes + validators
     schema.ts                 # zod schemas + inferred types
     service.ts                # business logic and data access
+    types.ts                  # reusable module types
 ```
 
 - Group code by business capability in `src/modules/<module-name>/`. Name modules after the capability, not the layer.

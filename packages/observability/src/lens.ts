@@ -1,9 +1,13 @@
-import type { AgentOptions } from "@anvia/core";
-import { LensClient, type LensClientOptions, type LensObserverOptions } from "@anvia/lens";
+import { LensClient } from "@anvia/lens";
+import type {
+  LensClientOptions,
+  LensEvalReporter,
+  LensEvalReporterOptions,
+  LensObservabilityOptions,
+  LensObserverOptions,
+} from "./types.js";
 
 export const LENS_OBSERVER_NAME = "lens";
-
-export type LensObservabilityOptions = NonNullable<AgentOptions["observability"]>;
 
 export function createLensClient(options: LensClientOptions = {}): LensClient {
   return new LensClient({
@@ -27,10 +31,14 @@ export function getLensClient(): LensClient {
 // Lens is opt-in, so missing env vars yield a no-op observer instead of failing runs.
 export function lensObservability(observerOptions?: LensObserverOptions): LensObservabilityOptions {
   const client = getLensClient();
+
   return {
     observers: { [LENS_OBSERVER_NAME]: client.observer(observerOptions) },
     primaryTrace: LENS_OBSERVER_NAME,
   };
 }
 
-export type { LensClientOptions, LensObserverOptions };
+// Eval results are attached to the Lens trace produced by `lensObservability()`.
+export function lensEvalReporter(options?: LensEvalReporterOptions): LensEvalReporter {
+  return getLensClient().evalReporter(options);
+}

@@ -6,8 +6,13 @@ export {
   createLensClient,
   getLensClient,
   LENS_OBSERVER_NAME,
+  lensEvalReporter,
   lensObservability,
-  type LensClientOptions,
-  type LensObservabilityOptions,
-  type LensObserverOptions,
 } from "./lens.js";
+export type {
+  LensClientOptions,
+  LensEvalReporter,
+  LensEvalReporterOptions,
+  LensObservabilityOptions,
+  LensObserverOptions,
+} from "./types.js";

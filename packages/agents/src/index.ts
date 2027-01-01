@@ -1,27 +1,57 @@
+export { DEFAULT_MAX_TURNS, createAgent, resolveModel, runAgent } from "./core.js";
+export { defineHarnessConfig } from "./harness.js";
+export { DEFAULT_OPENCODE_MODEL, OPENCODE_BASE_URL, createOpenCodeProvider } from "./opencode.js";
 export {
-  DEFAULT_MAX_TURNS,
-  resolveModel,
-  runAgent,
-  type AgentMemoryOptions,
-  type AgentObservabilityOptions,
-  type AgentOutcome,
-  type AgentResponse,
-  type AgentStream,
-  type AgentStreamEvent,
-  type AgentToolInput,
-  type AnthropicCompletionModelId,
-  type MemoryScope,
-  type Message,
-  type OpenAICompletionModelId,
-  type RunAgentOptions,
-} from "./core.js";
-export {
-  defineHarnessConfig,
-  type HarnessConfig,
-  type HarnessModelConfig,
-  type HarnessReasoningEffort,
-} from "./harness.js";
+  DEFAULT_OPENROUTER_MODEL,
+  OPENROUTER_BASE_URL,
+  createOpenRouterProvider,
+} from "./openrouter.js";
 export { builtInTools } from "./tools/index.js";
-export { isAgentResponse } from "./utils/index.js";
-export { loadPromptFile } from "./utils/prompt.js";
-export { EvalOutcome, agentEvalTarget, contains, exactMatch, runEvalSuite } from "./evals/index.js";
+export { createWaOrderAgent, extractWaOrders, WA_ORDER_AGENT_ID } from "./orders/extract.js";
+export { waOrderExtractionSchema, waOrderItemSchema, waOrderUnitSchema } from "./orders/schema.js";
+export { isAgentResponse, loadPromptFile } from "./utils/index.js";
+export {
+  EvalOutcome,
+  agentEvalTarget,
+  contains,
+  defineEvalCases,
+  exactMatch,
+  printEvalResult,
+  runEvalCli,
+  runEvalSuite,
+  schemaMatch,
+} from "./evals/index.js";
+export type { EvalCase, EvalMetric } from "./evals/index.js";
+export type {
+  WaOrderEvalExpected,
+  WaOrderEvalInput,
+  WaOrderEvalOutput,
+  WaOrderFieldCheck,
+} from "./evals/types.js";
+export type {
+  CreateWaOrderAgentOptions,
+  WaOrderExtraction,
+  WaOrderItem,
+  WaOrderUnit,
+} from "./orders/types.js";
+export type {
+  AgentMemoryOptions,
+  AgentObservabilityOptions,
+  AgentOutcome,
+  AgentResponse,
+  AgentStream,
+  AgentStreamEvent,
+  AgentProviderOptions,
+  AgentToolInput,
+  AnthropicCompletionModelId,
+  CreateAgentOptions,
+  HarnessConfig,
+  HarnessModelConfig,
+  HarnessReasoningEffort,
+  MemoryScope,
+  Message,
+  OpenAICompletionModelId,
+  OpenCodeModelId,
+  OpenRouterModelId,
+  RunAgentOptions,
+} from "./types.js";

@@ -11,12 +11,15 @@
   },
   "scripts": {
     "build": "tsc",
+    "eval": "pnpm build && node --env-file-if-exists=../../.env dist/evals/run.js",
+    "eval:wa": "pnpm build && node --env-file-if-exists=../../.env dist/evals/wa-orders-run.js",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@anvia/anthropic": "^1.5.2",
     "@anvia/core": "^1.28.0",
     "@anvia/openai": "^1.6.1",
+    "@flowops/observability": "workspace:*",
     "zod": "^4.6.7"
   },
   "devDependencies": {

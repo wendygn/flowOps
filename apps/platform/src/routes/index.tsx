@@ -13,7 +13,7 @@ function Home() {
     return (
       <div className="space-y-4">
         <h1 className="text-2xl font-semibold">flowOps platform</h1>
-        <p className="text-slate-500">Memuat sesi...</p>
+        <p className="text-slate-400">Checking session...</p>
       </div>
     );
   }
@@ -38,12 +38,12 @@ function Home() {
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-semibold">flowOps platform</h1>
-      <div className="flex gap-4">
-        <Link to="/signin" className="text-slate-900 underline underline-offset-4">
-          Masuk
+      <div className="flex gap-3">
+        <Link to="/signin" className="text-slate-100 underline">
+          Sign in
         </Link>
-        <Link to="/signup" className="text-slate-900 underline underline-offset-4">
-          Daftar
+        <Link to="/signup" className="text-slate-100 underline">
+          Sign up
         </Link>
       </div>
     </div>
