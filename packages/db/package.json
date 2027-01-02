@@ -14,6 +14,7 @@
     "typecheck": "tsc --noEmit",
     "db:generate": "NODE_OPTIONS=--conditions=import drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
+    "db:seed": "tsx src/seed.ts",
     "db:push": "NODE_OPTIONS=--conditions=import drizzle-kit push",
     "db:studio": "NODE_OPTIONS=--conditions=import drizzle-kit studio",
     "db:health-check": "tsx src/health-check.ts"

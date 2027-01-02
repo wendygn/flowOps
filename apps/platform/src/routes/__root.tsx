@@ -7,8 +7,9 @@ export const Route = createRootRoute({
 function RootLayout() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const isAuthPage = pathname === "/signin" || pathname === "/signup";
+  const isOrderPage = pathname.startsWith("/orders/");
 
-  if (isAuthPage) {
+  if (isAuthPage || isOrderPage) {
     return (
       <div className="min-h-dvh bg-white text-slate-900">
         <Outlet />

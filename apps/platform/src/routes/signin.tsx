@@ -31,7 +31,7 @@ function SignIn() {
       return;
     }
 
-    await navigate({ to: "/" });
+    await navigate({ to: "/orders/new" });
   }
 
   return (
