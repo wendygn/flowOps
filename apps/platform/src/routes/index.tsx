@@ -1,5 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { Button } from "@flowops/ui";
+import { createFileRoute, Navigate } from "@tanstack/react-router";
 import { authClient } from "../lib/auth-client";
 
 export const Route = createFileRoute("/")({
@@ -11,41 +10,15 @@ function Home() {
 
   if (isPending) {
     return (
-      <div className="space-y-4">
-        <h1 className="text-2xl font-semibold">flowOps platform</h1>
-        <p className="text-slate-500">Memuat sesi...</p>
+      <div className="flex min-h-dvh items-center justify-center bg-[linear-gradient(180deg,#eaf4ff_0%,#f7fbff_32%,#ffffff_70%)] px-6 text-center text-sm text-slate-500">
+        Memuat…
       </div>
     );
   }
 
-  if (session?.user) {
-    return (
-      <div className="space-y-4">
-        <h1 className="text-2xl font-semibold">flowOps platform</h1>
-        <div className="space-y-3">
-          <p className="text-slate-600">
-            Signed in as <span className="font-medium">{session.user.name}</span> (
-            {session.user.email})
-          </p>
-          <Button type="button" onClick={() => void authClient.signOut()}>
-            Sign out
-          </Button>
-        </div>
-      </div>
-    );
+  if (!session?.user) {
+    return <Navigate to="/signin" replace />;
   }
 
-  return (
-    <div className="space-y-4">
-      <h1 className="text-2xl font-semibold">flowOps platform</h1>
-      <div className="flex gap-4">
-        <Link to="/signin" className="text-slate-900 underline underline-offset-4">
-          Masuk
-        </Link>
-        <Link to="/signup" className="text-slate-900 underline underline-offset-4">
-          Daftar
-        </Link>
-      </div>
-    </div>
-  );
+  return <Navigate to="/orders/new" replace />;
 }

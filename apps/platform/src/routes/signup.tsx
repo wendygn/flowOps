@@ -32,7 +32,7 @@ function SignUp() {
       return;
     }
 
-    await navigate({ to: "/" });
+    await navigate({ to: "/orders/new" });
   }
 
   return (

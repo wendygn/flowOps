@@ -4,6 +4,7 @@ import { cors } from "hono/cors";
 import { z } from "zod";
 import { zValidator } from "@hono/zod-validator";
 import { auth, frontendUrl } from "./auth.js";
+import { ordersRouter } from "./modules/orders/router.js";
 
 const app = new Hono();
 
@@ -16,6 +17,8 @@ app.use(
 );
 
 app.on(["POST", "GET"], "/api/auth/*", (c) => auth.handler(c.req.raw));
+
+app.route("/api/orders", ordersRouter);
 
 app.get("/", (c) => c.json({ message: "flowOps API" }));
 

@@ -22,6 +22,20 @@
       "when": 1798214363295,
       "tag": "0002_unknown_hiroim",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798900789259,
+      "tag": "0003_large_spot",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798902643352,
+      "tag": "0004_medical_the_spike",
+      "breakpoints": true
     }
   ]
 }
